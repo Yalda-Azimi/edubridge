@@ -21,6 +21,9 @@ COPY backend/ .
 COPY backend/docker-entrypoint.sh /docker-entrypoint.sh
 RUN chmod +x /docker-entrypoint.sh
 
+# Bootstrap helper (run manually once, or auto via BOOTSTRAP_ADMIN_* env vars)
+COPY deploy/bootstrap_admin.py /app/bootstrap_admin.py
+
 RUN chown -R appuser:appuser /app
 USER appuser
 
